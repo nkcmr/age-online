@@ -62,21 +62,21 @@ const themes: Record<Theme, Record<string, React.CSSProperties>> = {
 
 // Static styles that don't change with theme
 const s: Record<string, React.CSSProperties> = {
-  page:       { maxWidth: 620, margin: "0 auto", padding: "2rem 1rem", fontFamily: "system-ui, sans-serif", fontSize: 14 },
+  page:       { maxWidth: "620px", margin: "0 auto", padding: "2rem 1rem", fontFamily: "system-ui, sans-serif", fontSize: "14px" },
   h1:         { fontSize: "1.75rem", fontWeight: 700, margin: "0 0 0.25rem" },
   h2:         { fontSize: "1.1rem", fontWeight: 600, margin: "0 0 0.5rem" },
-  muted:      { fontSize: 12 },
-  card:       { borderRadius: 8, padding: "1rem 1.25rem", marginBottom: "1.25rem" },
-  input:      { display: "block", width: "100%", boxSizing: "border-box", borderRadius: 6, padding: "0.4rem 0.6rem", fontSize: 14, fontFamily: "monospace" },
-  textarea:   { display: "block", width: "100%", boxSizing: "border-box", borderRadius: 6, padding: "0.4rem 0.6rem", fontSize: 13, fontFamily: "monospace", resize: "vertical" },
-  infoAlert:  { borderRadius: 6, padding: "0.6rem 0.75rem", marginBottom: "0.75rem", fontSize: 13 },
+  muted:      { fontSize: "12px" },
+  card:       { borderRadius: "8px", padding: "1rem 1.25rem", marginBottom: "1.25rem" },
+  input:      { display: "block", width: "100%", boxSizing: "border-box", borderRadius: "6px", padding: "0.4rem 0.6rem", fontSize: "14px", fontFamily: "monospace" },
+  textarea:   { display: "block", width: "100%", boxSizing: "border-box", borderRadius: "6px", padding: "0.4rem 0.6rem", fontSize: "13px", fontFamily: "monospace", resize: "vertical" },
+  infoAlert:  { borderRadius: "6px", padding: "0.6rem 0.75rem", marginBottom: "0.75rem", fontSize: "13px" },
   label:      { display: "block", fontWeight: 500, marginBottom: "0.3rem" },
   link:       { cursor: "pointer", textDecoration: "none" },
   linkDanger: { cursor: "pointer" },
-  code:       { fontFamily: "monospace", borderRadius: 3, padding: "0 4px", fontSize: 12 },
-  segmented:  { display: "inline-flex", borderRadius: 6, overflow: "hidden", marginBottom: "1rem" },
-  segBtn:     { padding: "0.35rem 1rem", background: "none", border: "none", cursor: "pointer", fontSize: 14 },
-  toggleBtn:  { padding: "0.3rem 0.7rem", borderRadius: 6, cursor: "pointer", fontSize: 13, lineHeight: 1 },
+  code:       { fontFamily: "monospace", borderRadius: "3px", padding: "0 4px", fontSize: "12px" },
+  segmented:  { display: "inline-flex", borderRadius: "6px", overflow: "hidden", marginBottom: "1rem" },
+  segBtn:     { padding: "0.35rem 1rem", background: "none", border: "none", cursor: "pointer", fontSize: "14px" },
+  toggleBtn:  { padding: "0.3rem 0.7rem", borderRadius: "6px", cursor: "pointer", fontSize: "13px", lineHeight: 1 },
   header:     { display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.5rem" },
 };
 
@@ -220,7 +220,7 @@ function App() {
         />
 
         {!isPrefilledKey && (
-          <div style={{ marginTop: "0.5rem", fontSize: 13 }}>
+          <div style={{ marginTop: "0.5rem", fontSize: "13px" }}>
             {pubKeys.length === 0 && (
               <span>
                 Input a public key (should start with <code style={{ ...s.code, ...t.code }}>age1</code>).{" "}
@@ -258,7 +258,7 @@ function App() {
                   type="text"
                   readOnly
                   value={getKeyLink(pubKey as string)}
-                  style={{ ...s.input, ...t.input, ...t.inputDisabled, marginTop: "0.3rem", fontSize: 12 }}
+                  style={{ ...s.input, ...t.input, ...t.inputDisabled, marginTop: "0.3rem", fontSize: "12px" }}
                   onClick={(e) => (e.target as HTMLInputElement).select()}
                 />
                 {recieveMode && (
@@ -272,7 +272,7 @@ function App() {
         )}
 
         {isPrefilledKey && (
-          <div style={{ marginTop: "0.5rem", fontSize: 13 }}>
+          <div style={{ marginTop: "0.5rem", fontSize: "13px" }}>
             Key set by URL. <a href="/" style={{ ...s.link, ...t.link }}>Unset key</a>
           </div>
         )}
@@ -351,14 +351,14 @@ function App() {
       {/* Useful options */}
       <div style={{ ...s.card, ...t.card }}>
         <h2 style={s.h2}>Useful Options</h2>
-        <p style={{ margin: "0 0 0.5rem", fontSize: 13 }}>
+        <p style={{ margin: "0 0 0.5rem", fontSize: "13px" }}>
           The <code style={{ ...s.code, ...t.code }}>?r=age1...</code> query parameter can be set to an age public key to pre-fill the public key field. It can be repeated to encrypt for multiple recipients.
         </p>
-        <p style={{ margin: "0 0 0.75rem", fontSize: 13 }}>
+        <p style={{ margin: "0 0 0.75rem", fontSize: "13px" }}>
           The <code style={{ ...s.code, ...t.code }}><a href="/?receive_mode=1" style={{ ...s.link, ...t.link }}>?receive_mode=1</a></code> query parameter sets up this page to automatically generate a key and enter decrypt mode. (Using this option ignores the <code style={{ ...s.code, ...t.code }}>?r=</code> parameter.)
         </p>
         <div style={{ borderTop: `1px solid ${theme === "light" ? "#e0e0e0" : "#30363d"}`, paddingTop: "0.75rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-          <span style={{ fontSize: 13 }}>Color theme:</span>
+          <span style={{ fontSize: "13px" }}>Color theme:</span>
           <button
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
@@ -370,7 +370,7 @@ function App() {
       </div>
 
       {/* Footer */}
-      <div style={{ fontSize: 12, lineHeight: 1.8, ...t.footer }}>
+      <div style={{ fontSize: "12px", lineHeight: 1.8, ...t.footer }}>
         <a href="https://github.com/nkcmr/age-online" target="_blank" rel="noreferrer noopener" style={{ ...s.link, ...t.link }}>github</a><br />
         powered by <a href="https://pages.cloudflare.com/" target="_blank" rel="noreferrer noopener" style={{ ...s.link, ...t.link }}>cloudflare pages</a>
       </div>
