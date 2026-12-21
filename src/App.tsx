@@ -4,12 +4,12 @@ import { typeageImplementation } from "./age";
 const {
   encrypt: ageEncrypt,
   decrypt: ageDecrypt,
-  generateIdentity: ageGenerateX25519Identity,
+  generateIdentity: ageGenerateIdentity,
 } = typeageImplementation;
 
 (globalThis as any).ageEncrypt = ageEncrypt;
 (globalThis as any).ageDecrypt = ageDecrypt;
-(globalThis as any).ageGenerateX25519Identity = ageGenerateX25519Identity;
+(globalThis as any).ageGenerateIdentity = ageGenerateIdentity;
 
 const getKeyLink = (key: string): string => {
   return `https://age-online.nkcmr.dev/?r=${key}`;
@@ -124,7 +124,7 @@ function App() {
 
   useEffect(() => {
     if (!recieveMode) return;
-    ageGenerateX25519Identity().then((pair) => {
+    ageGenerateIdentity().then((pair) => {
       const newkp: KeyPair = { public: pair[1], private: pair[0] };
       setPubKey(newkp.public);
       setPrivKey(newkp.private);
@@ -214,7 +214,7 @@ function App() {
           autoComplete="off"
           disabled={pubKeyDisabled}
           value={pubKeyValue}
-          placeholder="age1..."
+          placeholder="age1pq1..."
           onChange={(e) => setPubKey((e.target as HTMLInputElement).value)}
           style={{ ...s.input, ...t.input, ...(pubKeyDisabled ? t.inputDisabled : {}) }}
         />
@@ -227,7 +227,7 @@ function App() {
                 {!privKey && (
                   <>Or <a style={{ ...s.link, ...t.link }} onClick={async () => {
                     try {
-                      const [keyPriv, keyPub] = await ageGenerateX25519Identity();
+                      const [keyPriv, keyPub] = await ageGenerateIdentity();
                       setPubKey(keyPub);
                       setPrivKey(keyPriv);
                     } catch (e) { console.error(e); }

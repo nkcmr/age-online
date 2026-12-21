@@ -32,7 +32,7 @@ export const typeageImplementation: Age = {
     return decr.decrypt(ciphertext, "text");
   },
   async generateIdentity() {
-    const priv = await age.generateIdentity();
+    const priv = await age.generateHybridIdentity();
     const pub = await age.identityToRecipient(priv);
     return [priv, pub];
   },
